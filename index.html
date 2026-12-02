@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predspot</title>
+<meta name="description" content="Predspot forecasts where crime is likely to concentrate on a city grid, and evaluates those forecasts against what actually happened. Proprietary software of UFRN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,600;85,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --ground: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #4a5870;
+  --rule: #d7dde7;
+  --accent: #c97a12;
+  --accent-ink: #ffffff;
+  --h0: #e6eaf1; --h1: #f3e2c4; --h2: #ecc38a; --h3: #df9b4b; --h4: #c2641a;
+  --hot: #142033;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0f1724; --surface: #162133; --ink: #e8edf5; --muted: #a6b2c6; --rule: #2a3850;
+    --accent: #e8a33d; --accent-ink: #1a1206;
+    --h0: #1c2940; --h1: #3a3326; --h2: #6b4c22; --h3: #a8681f; --h4: #e8a33d; --hot: #e8edf5;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0f1724; --surface: #162133; --ink: #e8edf5; --muted: #a6b2c6; --rule: #2a3850;
+  --accent: #e8a33d; --accent-ink: #1a1206;
+  --h0: #1c2940; --h1: #3a3326; --h2: #6b4c22; --h3: #a8681f; --h4: #e8a33d; --hot: #e8edf5;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--body); padding-inline: 16px; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+header.top { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; gap: 16px; flex-wrap: wrap; }
+.brand { font: 700 22px/1 var(--display); letter-spacing: 0.01em; }
+.brand span { color: var(--accent); }
+nav.links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+nav.links a { color: var(--muted); text-decoration: none; }
+nav.links a:hover, nav.links a:focus-visible { color: var(--ink); text-decoration: underline; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 40px 56px; }
+.eyebrow { font: 500 13px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 14px; }
+h1 { font: 700 clamp(34px, 5vw, 54px)/1.05 var(--display); margin: 0 0 18px; text-wrap: balance; letter-spacing: -0.01em; }
+.lede { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font: 600 16px/1.2 var(--body); text-decoration: none; border: 1px solid var(--rule); color: var(--ink); background: var(--surface); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lock { font-size: 13px; opacity: 0.85; }
+figure.grid { margin: 0; }
+figure.grid svg { width: 100%; height: auto; display: block; }
+figure.grid rect.h0 { fill: var(--h0); } figure.grid rect.h1 { fill: var(--h1); } figure.grid rect.h2 { fill: var(--h2); }
+figure.grid rect.h3 { fill: var(--h3); } figure.grid rect.h4 { fill: var(--h4); }
+figure.grid rect.hot { stroke: var(--hot); stroke-width: 2; }
+figure.grid figcaption { font: 400 13px/1.5 var(--mono); color: var(--muted); margin-top: 10px; }
+section { padding-block: 44px; border-top: 1px solid var(--rule); }
+h2 { font: 700 28px/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.step h3 { font: 600 19px/1.3 var(--body); margin: 8px 0 6px; }
+.step p { margin: 0; color: var(--muted); }
+.step .n { font: 500 13px/1 var(--mono); color: var(--accent); }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.metric { background: var(--surface); padding: 20px; }
+.metric dt { font: 500 14px/1.3 var(--mono); }
+.metric dd { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.licence { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+.licence p { margin: 0 0 14px; max-width: 36em; }
+.contact { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; }
+.contact .label { font: 500 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.contact a.mail { display: inline-block; margin: 8px 0 14px; font: 600 18px/1.3 var(--body); color: var(--ink); word-break: break-all; }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
+a { color: inherit; }
+@media (max-width: 820px) {
+  .hero, .licence { grid-template-columns: 1fr; gap: 32px; }
+  .steps, .metrics { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Pred<span>spot</span></div>
+    <nav class="links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#licence">Licence and access</a>
+      <a href="docs/">Documentation</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Spatio-temporal crime forecasting · UFRN</p>
+      <h1>Where crime is likely to concentrate next month</h1>
+      <p class="lede">Predspot turns a record of dated, geolocated crime events into a forecast for every cell of a city grid, and checks that forecast against the events that actually happened, without letting the future leak into the past.</p>
+      <div class="actions">
+        <a class="btn primary" href="docs/">Open the documentation <span class="lock">(sign-in required)</span></a>
+        <a class="btn" href="mailto:adelson.araujo@imd.ufrn.br?subject=Predspot%20licence">Request access</a>
+      </div>
+    </div>
+    <figure class="grid">
+      <svg viewBox="0 0 438 278" role="img" aria-label="A city grid in which a few cells, the forecast hotspots, are outlined"><rect class="h0" x="0" y="0" width="18" height="18" rx="3"/><rect class="h0" x="20" y="0" width="18" height="18" rx="3"/><rect class="h1" x="40" y="0" width="18" height="18" rx="3"/><rect class="h0" x="60" y="0" width="18" height="18" rx="3"/><rect class="h1" x="80" y="0" width="18" height="18" rx="3"/><rect class="h1" x="100" y="0" width="18" height="18" rx="3"/><rect class="h1" x="120" y="0" width="18" height="18" rx="3"/><rect class="h1" x="140" y="0" width="18" height="18" rx="3"/><rect class="h0" x="160" y="0" width="18" height="18" rx="3"/><rect class="h0" x="180" y="0" width="18" height="18" rx="3"/><rect class="h0" x="200" y="0" width="18" height="18" rx="3"/><rect class="h0" x="220" y="0" width="18" height="18" rx="3"/><rect class="h0" x="240" y="0" width="18" height="18" rx="3"/><rect class="h1" x="260" y="0" width="18" height="18" rx="3"/><rect class="h0" x="280" y="0" width="18" height="18" rx="3"/><rect class="h0" x="300" y="0" width="18" height="18" rx="3"/><rect class="h1" x="320" y="0" width="18" height="18" rx="3"/><rect class="h1" x="340" y="0" width="18" height="18" rx="3"/><rect class="h1" x="360" y="0" width="18" height="18" rx="3"/><rect class="h1" x="380" y="0" width="18" height="18" rx="3"/><rect class="h1" x="400" y="0" width="18" height="18" rx="3"/><rect class="h0" x="420" y="0" width="18" height="18" rx="3"/><rect class="h1" x="0" y="20" width="18" height="18" rx="3"/><rect class="h0" x="20" y="20" width="18" height="18" rx="3"/><rect class="h1" x="40" y="20" width="18" height="18" rx="3"/><rect class="h1" x="60" y="20" width="18" height="18" rx="3"/><rect class="h2" x="80" y="20" width="18" height="18" rx="3"/><rect class="h2" x="100" y="20" width="18" height="18" rx="3"/><rect class="h2" x="120" y="20" width="18" height="18" rx="3"/><rect class="h2" x="140" y="20" width="18" height="18" rx="3"/><rect class="h1" x="160" y="20" width="18" height="18" rx="3"/><rect class="h1" x="180" y="20" width="18" height="18" rx="3"/><rect class="h1" x="200" y="20" width="18" height="18" rx="3"/><rect class="h0" x="220" y="20" width="18" height="18" rx="3"/><rect class="h0" x="240" y="20" width="18" height="18" rx="3"/><rect class="h0" x="260" y="20" width="18" height="18" rx="3"/><rect class="h1" x="280" y="20" width="18" height="18" rx="3"/><rect class="h1" x="300" y="20" width="18" height="18" rx="3"/><rect class="h1" x="320" y="20" width="18" height="18" rx="3"/><rect class="h2" x="340" y="20" width="18" height="18" rx="3"/><rect class="h2" x="360" y="20" width="18" height="18" rx="3"/><rect class="h2" x="380" y="20" width="18" height="18" rx="3"/><rect class="h2" x="400" y="20" width="18" height="18" rx="3"/><rect class="h1" x="420" y="20" width="18" height="18" rx="3"/><rect class="h0" x="0" y="40" width="18" height="18" rx="3"/><rect class="h1" x="20" y="40" width="18" height="18" rx="3"/><rect class="h1" x="40" y="40" width="18" height="18" rx="3"/><rect class="h2" x="60" y="40" width="18" height="18" rx="3"/><rect class="h3" x="80" y="40" width="18" height="18" rx="3"/><rect class="h3" x="100" y="40" width="18" height="18" rx="3"/><rect class="h3" x="120" y="40" width="18" height="18" rx="3"/><rect class="h3" x="140" y="40" width="18" height="18" rx="3"/><rect class="h2" x="160" y="40" width="18" height="18" rx="3"/><rect class="h2" x="180" y="40" width="18" height="18" rx="3"/><rect class="h1" x="200" y="40" width="18" height="18" rx="3"/><rect class="h1" x="220" y="40" width="18" height="18" rx="3"/><rect class="h0" x="240" y="40" width="18" height="18" rx="3"/><rect class="h1" x="260" y="40" width="18" height="18" rx="3"/><rect class="h1" x="280" y="40" width="18" height="18" rx="3"/><rect class="h1" x="300" y="40" width="18" height="18" rx="3"/><rect class="h2" x="320" y="40" width="18" height="18" rx="3"/><rect class="h2" x="340" y="40" width="18" height="18" rx="3"/><rect class="h3" x="360" y="40" width="18" height="18" rx="3"/><rect class="h3" x="380" y="40" width="18" height="18" rx="3"/><rect class="h2" x="400" y="40" width="18" height="18" rx="3"/><rect class="h1" x="420" y="40" width="18" height="18" rx="3"/><rect class="h1" x="0" y="60" width="18" height="18" rx="3"/><rect class="h1" x="20" y="60" width="18" height="18" rx="3"/><rect class="h2" x="40" y="60" width="18" height="18" rx="3"/><rect class="h3" x="60" y="60" width="18" height="18" rx="3"/><rect class="h3" x="80" y="60" width="18" height="18" rx="3"/><rect class="h4 hot" x="100" y="60" width="18" height="18" rx="3"/><rect class="h4 hot" x="120" y="60" width="18" height="18" rx="3"/><rect class="h4" x="140" y="60" width="18" height="18" rx="3"/><rect class="h3" x="160" y="60" width="18" height="18" rx="3"/><rect class="h2" x="180" y="60" width="18" height="18" rx="3"/><rect class="h1" x="200" y="60" width="18" height="18" rx="3"/><rect class="h1" x="220" y="60" width="18" height="18" rx="3"/><rect class="h1" x="240" y="60" width="18" height="18" rx="3"/><rect class="h1" x="260" y="60" width="18" height="18" rx="3"/><rect class="h1" x="280" y="60" width="18" height="18" rx="3"/><rect class="h1" x="300" y="60" width="18" height="18" rx="3"/><rect class="h2" x="320" y="60" width="18" height="18" rx="3"/><rect class="h3" x="340" y="60" width="18" height="18" rx="3"/><rect class="h4" x="360" y="60" width="18" height="18" rx="3"/><rect class="h4" x="380" y="60" width="18" height="18" rx="3"/><rect class="h3" x="400" y="60" width="18" height="18" rx="3"/><rect class="h2" x="420" y="60" width="18" height="18" rx="3"/><rect class="h0" x="0" y="80" width="18" height="18" rx="3"/><rect class="h1" x="20" y="80" width="18" height="18" rx="3"/><rect class="h2" x="40" y="80" width="18" height="18" rx="3"/><rect class="h3" x="60" y="80" width="18" height="18" rx="3"/><rect class="h4 hot" x="80" y="80" width="18" height="18" rx="3"/><rect class="h4 hot" x="100" y="80" width="18" height="18" rx="3"/><rect class="h4 hot" x="120" y="80" width="18" height="18" rx="3"/><rect class="h4 hot" x="140" y="80" width="18" height="18" rx="3"/><rect class="h3" x="160" y="80" width="18" height="18" rx="3"/><rect class="h3" x="180" y="80" width="18" height="18" rx="3"/><rect class="h2" x="200" y="80" width="18" height="18" rx="3"/><rect class="h1" x="220" y="80" width="18" height="18" rx="3"/><rect class="h2" x="240" y="80" width="18" height="18" rx="3"/><rect class="h2" x="260" y="80" width="18" height="18" rx="3"/><rect class="h2" x="280" y="80" width="18" height="18" rx="3"/><rect class="h2" x="300" y="80" width="18" height="18" rx="3"/><rect class="h3" x="320" y="80" width="18" height="18" rx="3"/><rect class="h3" x="340" y="80" width="18" height="18" rx="3"/><rect class="h3" x="360" y="80" width="18" height="18" rx="3"/><rect class="h3" x="380" y="80" width="18" height="18" rx="3"/><rect class="h2" x="400" y="80" width="18" height="18" rx="3"/><rect class="h1" x="420" y="80" width="18" height="18" rx="3"/><rect class="h1" x="0" y="100" width="18" height="18" rx="3"/><rect class="h1" x="20" y="100" width="18" height="18" rx="3"/><rect class="h2" x="40" y="100" width="18" height="18" rx="3"/><rect class="h3" x="60" y="100" width="18" height="18" rx="3"/><rect class="h4 hot" x="80" y="100" width="18" height="18" rx="3"/><rect class="h4 hot" x="100" y="100" width="18" height="18" rx="3"/><rect class="h4 hot" x="120" y="100" width="18" height="18" rx="3"/><rect class="h4 hot" x="140" y="100" width="18" height="18" rx="3"/><rect class="h4" x="160" y="100" width="18" height="18" rx="3"/><rect class="h3" x="180" y="100" width="18" height="18" rx="3"/><rect class="h2" x="200" y="100" width="18" height="18" rx="3"/><rect class="h2" x="220" y="100" width="18" height="18" rx="3"/><rect class="h2" x="240" y="100" width="18" height="18" rx="3"/><rect class="h3" x="260" y="100" width="18" height="18" rx="3"/><rect class="h2" x="280" y="100" width="18" height="18" rx="3"/><rect class="h2" x="300" y="100" width="18" height="18" rx="3"/><rect class="h3" x="320" y="100" width="18" height="18" rx="3"/><rect class="h3" x="340" y="100" width="18" height="18" rx="3"/><rect class="h3" x="360" y="100" width="18" height="18" rx="3"/><rect class="h2" x="380" y="100" width="18" height="18" rx="3"/><rect class="h1" x="400" y="100" width="18" height="18" rx="3"/><rect class="h1" x="420" y="100" width="18" height="18" rx="3"/><rect class="h0" x="0" y="120" width="18" height="18" rx="3"/><rect class="h1" x="20" y="120" width="18" height="18" rx="3"/><rect class="h1" x="40" y="120" width="18" height="18" rx="3"/><rect class="h3" x="60" y="120" width="18" height="18" rx="3"/><rect class="h4" x="80" y="120" width="18" height="18" rx="3"/><rect class="h4" x="100" y="120" width="18" height="18" rx="3"/><rect class="h4" x="120" y="120" width="18" height="18" rx="3"/><rect class="h4" x="140" y="120" width="18" height="18" rx="3"/><rect class="h3" x="160" y="120" width="18" height="18" rx="3"/><rect class="h2" x="180" y="120" width="18" height="18" rx="3"/><rect class="h3" x="200" y="120" width="18" height="18" rx="3"/><rect class="h3" x="220" y="120" width="18" height="18" rx="3"/><rect class="h3" x="240" y="120" width="18" height="18" rx="3"/><rect class="h3" x="260" y="120" width="18" height="18" rx="3"/><rect class="h3" x="280" y="120" width="18" height="18" rx="3"/><rect class="h3" x="300" y="120" width="18" height="18" rx="3"/><rect class="h3" x="320" y="120" width="18" height="18" rx="3"/><rect class="h3" x="340" y="120" width="18" height="18" rx="3"/><rect class="h3" x="360" y="120" width="18" height="18" rx="3"/><rect class="h2" x="380" y="120" width="18" height="18" rx="3"/><rect class="h1" x="400" y="120" width="18" height="18" rx="3"/><rect class="h1" x="420" y="120" width="18" height="18" rx="3"/><rect class="h0" x="0" y="140" width="18" height="18" rx="3"/><rect class="h0" x="20" y="140" width="18" height="18" rx="3"/><rect class="h1" x="40" y="140" width="18" height="18" rx="3"/><rect class="h2" x="60" y="140" width="18" height="18" rx="3"/><rect class="h3" x="80" y="140" width="18" height="18" rx="3"/><rect class="h4" x="100" y="140" width="18" height="18" rx="3"/><rect class="h4" x="120" y="140" width="18" height="18" rx="3"/><rect class="h3" x="140" y="140" width="18" height="18" rx="3"/><rect class="h3" x="160" y="140" width="18" height="18" rx="3"/><rect class="h3" x="180" y="140" width="18" height="18" rx="3"/><rect class="h3" x="200" y="140" width="18" height="18" rx="3"/><rect class="h3" x="220" y="140" width="18" height="18" rx="3"/><rect class="h4" x="240" y="140" width="18" height="18" rx="3"/><rect class="h4" x="260" y="140" width="18" height="18" rx="3"/><rect class="h4" x="280" y="140" width="18" height="18" rx="3"/><rect class="h4" x="300" y="140" width="18" height="18" rx="3"/><rect class="h4" x="320" y="140" width="18" height="18" rx="3"/><rect class="h3" x="340" y="140" width="18" height="18" rx="3"/><rect class="h2" x="360" y="140" width="18" height="18" rx="3"/><rect class="h2" x="380" y="140" width="18" height="18" rx="3"/><rect class="h1" x="400" y="140" width="18" height="18" rx="3"/><rect class="h1" x="420" y="140" width="18" height="18" rx="3"/><rect class="h0" x="0" y="160" width="18" height="18" rx="3"/><rect class="h1" x="20" y="160" width="18" height="18" rx="3"/><rect class="h1" x="40" y="160" width="18" height="18" rx="3"/><rect class="h1" x="60" y="160" width="18" height="18" rx="3"/><rect class="h1" x="80" y="160" width="18" height="18" rx="3"/><rect class="h2" x="100" y="160" width="18" height="18" rx="3"/><rect class="h2" x="120" y="160" width="18" height="18" rx="3"/><rect class="h3" x="140" y="160" width="18" height="18" rx="3"/><rect class="h3" x="160" y="160" width="18" height="18" rx="3"/><rect class="h3" x="180" y="160" width="18" height="18" rx="3"/><rect class="h3" x="200" y="160" width="18" height="18" rx="3"/><rect class="h4" x="220" y="160" width="18" height="18" rx="3"/><rect class="h4" x="240" y="160" width="18" height="18" rx="3"/><rect class="h4" x="260" y="160" width="18" height="18" rx="3"/><rect class="h4" x="280" y="160" width="18" height="18" rx="3"/><rect class="h4" x="300" y="160" width="18" height="18" rx="3"/><rect class="h4" x="320" y="160" width="18" height="18" rx="3"/><rect class="h3" x="340" y="160" width="18" height="18" rx="3"/><rect class="h2" x="360" y="160" width="18" height="18" rx="3"/><rect class="h2" x="380" y="160" width="18" height="18" rx="3"/><rect class="h1" x="400" y="160" width="18" height="18" rx="3"/><rect class="h1" x="420" y="160" width="18" height="18" rx="3"/><rect class="h0" x="0" y="180" width="18" height="18" rx="3"/><rect class="h1" x="20" y="180" width="18" height="18" rx="3"/><rect class="h0" x="40" y="180" width="18" height="18" rx="3"/><rect class="h1" x="60" y="180" width="18" height="18" rx="3"/><rect class="h1" x="80" y="180" width="18" height="18" rx="3"/><rect class="h2" x="100" y="180" width="18" height="18" rx="3"/><rect class="h2" x="120" y="180" width="18" height="18" rx="3"/><rect class="h2" x="140" y="180" width="18" height="18" rx="3"/><rect class="h3" x="160" y="180" width="18" height="18" rx="3"/><rect class="h3" x="180" y="180" width="18" height="18" rx="3"/><rect class="h4" x="200" y="180" width="18" height="18" rx="3"/><rect class="h4" x="220" y="180" width="18" height="18" rx="3"/><rect class="h4 hot" x="240" y="180" width="18" height="18" rx="3"/><rect class="h4 hot" x="260" y="180" width="18" height="18" rx="3"/><rect class="h4 hot" x="280" y="180" width="18" height="18" rx="3"/><rect class="h4 hot" x="300" y="180" width="18" height="18" rx="3"/><rect class="h4" x="320" y="180" width="18" height="18" rx="3"/><rect class="h3" x="340" y="180" width="18" height="18" rx="3"/><rect class="h2" x="360" y="180" width="18" height="18" rx="3"/><rect class="h1" x="380" y="180" width="18" height="18" rx="3"/><rect class="h1" x="400" y="180" width="18" height="18" rx="3"/><rect class="h1" x="420" y="180" width="18" height="18" rx="3"/><rect class="h0" x="0" y="200" width="18" height="18" rx="3"/><rect class="h0" x="20" y="200" width="18" height="18" rx="3"/><rect class="h1" x="40" y="200" width="18" height="18" rx="3"/><rect class="h1" x="60" y="200" width="18" height="18" rx="3"/><rect class="h0" x="80" y="200" width="18" height="18" rx="3"/><rect class="h1" x="100" y="200" width="18" height="18" rx="3"/><rect class="h1" x="120" y="200" width="18" height="18" rx="3"/><rect class="h2" x="140" y="200" width="18" height="18" rx="3"/><rect class="h3" x="160" y="200" width="18" height="18" rx="3"/><rect class="h4" x="180" y="200" width="18" height="18" rx="3"/><rect class="h4" x="200" y="200" width="18" height="18" rx="3"/><rect class="h4" x="220" y="200" width="18" height="18" rx="3"/><rect class="h4" x="240" y="200" width="18" height="18" rx="3"/><rect class="h4" x="260" y="200" width="18" height="18" rx="3"/><rect class="h4 hot" x="280" y="200" width="18" height="18" rx="3"/><rect class="h4" x="300" y="200" width="18" height="18" rx="3"/><rect class="h3" x="320" y="200" width="18" height="18" rx="3"/><rect class="h3" x="340" y="200" width="18" height="18" rx="3"/><rect class="h2" x="360" y="200" width="18" height="18" rx="3"/><rect class="h1" x="380" y="200" width="18" height="18" rx="3"/><rect class="h1" x="400" y="200" width="18" height="18" rx="3"/><rect class="h0" x="420" y="200" width="18" height="18" rx="3"/><rect class="h0" x="0" y="220" width="18" height="18" rx="3"/><rect class="h0" x="20" y="220" width="18" height="18" rx="3"/><rect class="h0" x="40" y="220" width="18" height="18" rx="3"/><rect class="h0" x="60" y="220" width="18" height="18" rx="3"/><rect class="h0" x="80" y="220" width="18" height="18" rx="3"/><rect class="h1" x="100" y="220" width="18" height="18" rx="3"/><rect class="h1" x="120" y="220" width="18" height="18" rx="3"/><rect class="h2" x="140" y="220" width="18" height="18" rx="3"/><rect class="h3" x="160" y="220" width="18" height="18" rx="3"/><rect class="h4" x="180" y="220" width="18" height="18" rx="3"/><rect class="h4" x="200" y="220" width="18" height="18" rx="3"/><rect class="h4" x="220" y="220" width="18" height="18" rx="3"/><rect class="h4" x="240" y="220" width="18" height="18" rx="3"/><rect class="h3" x="260" y="220" width="18" height="18" rx="3"/><rect class="h3" x="280" y="220" width="18" height="18" rx="3"/><rect class="h3" x="300" y="220" width="18" height="18" rx="3"/><rect class="h3" x="320" y="220" width="18" height="18" rx="3"/><rect class="h2" x="340" y="220" width="18" height="18" rx="3"/><rect class="h2" x="360" y="220" width="18" height="18" rx="3"/><rect class="h1" x="380" y="220" width="18" height="18" rx="3"/><rect class="h1" x="400" y="220" width="18" height="18" rx="3"/><rect class="h0" x="420" y="220" width="18" height="18" rx="3"/><rect class="h0" x="0" y="240" width="18" height="18" rx="3"/><rect class="h0" x="20" y="240" width="18" height="18" rx="3"/><rect class="h0" x="40" y="240" width="18" height="18" rx="3"/><rect class="h0" x="60" y="240" width="18" height="18" rx="3"/><rect class="h0" x="80" y="240" width="18" height="18" rx="3"/><rect class="h0" x="100" y="240" width="18" height="18" rx="3"/><rect class="h1" x="120" y="240" width="18" height="18" rx="3"/><rect class="h2" x="140" y="240" width="18" height="18" rx="3"/><rect class="h3" x="160" y="240" width="18" height="18" rx="3"/><rect class="h4" x="180" y="240" width="18" height="18" rx="3"/><rect class="h4" x="200" y="240" width="18" height="18" rx="3"/><rect class="h3" x="220" y="240" width="18" height="18" rx="3"/><rect class="h3" x="240" y="240" width="18" height="18" rx="3"/><rect class="h3" x="260" y="240" width="18" height="18" rx="3"/><rect class="h3" x="280" y="240" width="18" height="18" rx="3"/><rect class="h3" x="300" y="240" width="18" height="18" rx="3"/><rect class="h2" x="320" y="240" width="18" height="18" rx="3"/><rect class="h2" x="340" y="240" width="18" height="18" rx="3"/><rect class="h1" x="360" y="240" width="18" height="18" rx="3"/><rect class="h1" x="380" y="240" width="18" height="18" rx="3"/><rect class="h1" x="400" y="240" width="18" height="18" rx="3"/><rect class="h1" x="420" y="240" width="18" height="18" rx="3"/><rect class="h0" x="0" y="260" width="18" height="18" rx="3"/><rect class="h0" x="20" y="260" width="18" height="18" rx="3"/><rect class="h0" x="40" y="260" width="18" height="18" rx="3"/><rect class="h0" x="60" y="260" width="18" height="18" rx="3"/><rect class="h0" x="80" y="260" width="18" height="18" rx="3"/><rect class="h0" x="100" y="260" width="18" height="18" rx="3"/><rect class="h0" x="120" y="260" width="18" height="18" rx="3"/><rect class="h1" x="140" y="260" width="18" height="18" rx="3"/><rect class="h2" x="160" y="260" width="18" height="18" rx="3"/><rect class="h2" x="180" y="260" width="18" height="18" rx="3"/><rect class="h2" x="200" y="260" width="18" height="18" rx="3"/><rect class="h2" x="220" y="260" width="18" height="18" rx="3"/><rect class="h2" x="240" y="260" width="18" height="18" rx="3"/><rect class="h2" x="260" y="260" width="18" height="18" rx="3"/><rect class="h2" x="280" y="260" width="18" height="18" rx="3"/><rect class="h2" x="300" y="260" width="18" height="18" rx="3"/><rect class="h2" x="320" y="260" width="18" height="18" rx="3"/><rect class="h1" x="340" y="260" width="18" height="18" rx="3"/><rect class="h1" x="360" y="260" width="18" height="18" rx="3"/><rect class="h1" x="380" y="260" width="18" height="18" rx="3"/><rect class="h0" x="400" y="260" width="18" height="18" rx="3"/><rect class="h1" x="420" y="260" width="18" height="18" rx="3"/></svg>
+      <figcaption>A forecast surface on a city grid. Outlined cells: the top 5&nbsp;% to patrol.</figcaption>
+    </figure>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Predspot is a Python library built on pandas, GeoPandas and scikit-learn. Each stage is a component you can swap, so mapping methods, features and learners can be compared on equal terms.</p>
+    <div class="steps">
+      <div class="step"><span class="n">Map</span><h3>Events become series</h3><p>Events are counted in each cell and period, or smoothed with a kernel density estimate averaged over the cell, or with a kernel learned from the data.</p></div>
+      <div class="step"><span class="n">Learn</span><h3>Features from the past only</h3><p>Lags, rolling means, each cell's long-run level, its neighbours and the calendar feed a tuned gradient-boosting model, next to simple baselines.</p></div>
+      <div class="step"><span class="n">Evaluate</span><h3>Scored against real events</h3><p>A rolling-origin protocol refits everything at each forecast date and scores the forecast where crimes really happened.</p></div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <h2>What it measures</h2>
+    <p class="sub">The hotspot metrics police analysts use, at several shares of the city, plus error measures that compare forecasts across scales.</p>
+    <dl class="metrics">
+      <div class="metric"><dt>Hit rate</dt><dd>Share of the next period's crimes that fall in the flagged cells.</dd></div>
+      <div class="metric"><dt>PAI</dt><dd>Hit rate divided by the share of the area flagged: how much better than chance.</dd></div>
+      <div class="metric"><dt>PEI</dt><dd>Crimes captured as a share of the most any forecast could have captured in the same area.</dd></div>
+    </dl>
+  </section>
+
+  <section id="licence">
+    <div class="licence">
+      <div>
+        <h2>Licence and access</h2>
+        <p>Predspot is proprietary software owned by the Universidade Federal do Rio Grande do Norte (UFRN). It was created by Adelson Dias de Araújo and Nélio Cacho, from research in the Graduate Program in Systems and Computing (PPgSC) and at the Instituto Metrópole Digital (IMD).</p>
+        <p>The documentation is available to licensed users and collaborators. Versions up to 1.0.0 were released under the BSD 3-Clause licence.</p>
+      </div>
+      <div class="contact">
+        <span class="label">Licensing and access</span><br>
+        <a class="mail" href="mailto:adelson.araujo@imd.ufrn.br?subject=Predspot%20licence">adelson.araujo@imd.ufrn.br</a>
+        <p style="margin:0;color:var(--muted)">Write to request a licence for research or operational use, or access to the documentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2018 to 2026, Universidade Federal do Rio Grande do Norte. Predspot is proprietary software. Based on the master's dissertation <a href="https://repositorio.ufrn.br/server/api/core/bitstreams/3655b8e1-2f32-4ce9-af9c-0e6b64d7af84/content">Predspot: predicting crime hotspots with machine learning</a> (Araújo Júnior, 2019).
+  </footer>
+</div>
+</body>
+</html>
