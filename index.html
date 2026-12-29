@@ -4,53 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Predspot: previsão de manchas criminais</title>
-<meta name="description" content="Projeto de pesquisa da UFRN que prevê onde ocorrências criminais tendem a se concentrar. Nasceu no SmartMetropolis e hoje é retomado na pesquisa e no ensino de IA no Instituto Metrópole Digital.">
+<meta name="description" content="Projeto de pesquisa da UFRN que prevê onde ocorrências criminais tendem a se concentrar. Nasceu no SmartMetropolis e hoje é retomado na pesquisa em IA no Instituto Metrópole Digital.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Predspot: previsão de manchas criminais">
-<meta property="og:description" content="Projeto de pesquisa da UFRN, nascido no SmartMetropolis e retomado na pesquisa e no ensino de IA no IMD.">
+<meta property="og:description" content="Projeto de pesquisa da UFRN, nascido no SmartMetropolis e retomado na pesquisa em IA no IMD.">
 <meta property="og:url" content="https://adaj.github.io/predspot-site/">
 <meta property="og:image" content="https://adaj.github.io/predspot-site/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Predspot: mapa de previsão de Boston dividido em células">
+<meta property="og:image:alt" content="Predspot: mapa ilustrativo de Natal dividido em células">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f2d5c">
 <link rel="canonical" href="https://adaj.github.io/predspot-site/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2d5c'/%3E%3Cpath d='M6 6h9v9H6zM6 17h9v9H6zM17 17h9v9h-9z' fill='%23a9d0fb'/%3E%3Cpath d='M18 7h7v7h-7z' fill='%23fff' stroke='%23f47230' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="img/predspot.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="top"><div class="in">
-  <a class="brand" href="#topo">Predspot</a>
-  <nav aria-label="Seções">
-    <a href="#origem">Origem</a><a href="#smartmetropolis">SmartMetropolis</a><a href="#como">Como funciona</a><a href="#painel">Painel</a><a href="#hoje">Pesquisa e ensino</a><a href="#midia">Na mídia</a><a href="#publicacoes">Publicações</a>
-  </nav>
+<div class="first" id="topo">
+<header class="top in">
+  <a class="brand" href="#topo"><img src="img/predspot.svg" width="40" height="40" alt="">Predspot</a>
+  <nav aria-label="Seções"><a href="#origem">Origem</a><a href="#smartmetropolis">SmartMetropolis</a><a href="#como">Como funciona</a><a href="#painel">Painel</a><a href="#hoje">Retomada</a><a href="#midia">Na mídia</a><a href="#publicacoes">Publicações</a></nav>
   <a class="btn go" href="https://adaj.github.io/predspot-dashboard/">Abrir o painel</a>
-</div></header>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Seções"><a href="#origem">Origem</a><a href="#smartmetropolis">SmartMetropolis</a><a href="#como">Como funciona</a><a href="#painel">Painel</a><a href="#hoje">Retomada</a><a href="#midia">Na mídia</a><a href="#publicacoes">Publicações</a></nav></details>
+</header>
 
-<main id="conteudo">
-<section class="hero" id="topo"><div class="in">
+<section class="hero in">
   <div>
     <h1>Prever onde o crime tende a se concentrar</h1>
-    <p class="lead">O Predspot transforma registros de ocorrências em mapas de previsão para cada área da cidade. Nasceu na UFRN, no projeto SmartMetropolis, em parceria com a segurança pública do Rio Grande do Norte. Agora é retomado na pesquisa e no ensino de inteligência artificial no Instituto Metrópole Digital.</p>
+    <p class="lead">O Predspot transforma registros de ocorrências em mapas de previsão para cada área da cidade. É um projeto de pesquisa da UFRN, nascido no SmartMetropolis.</p>
     <div class="acts"><a class="btn go" href="https://adaj.github.io/predspot-dashboard/">Explorar o painel</a><a class="btn line" href="#origem">Conhecer a história</a></div>
-    <div class="orgs"><img src="img/imd.svg" width="242" height="46" alt="Instituto Metrópole Digital"><span>Universidade Federal do Rio Grande do Norte</span></div>
   </div>
-  <figure class="map" style="margin:0">
-    <div class="pick" id="pick" role="group" aria-label="Tipo de crime"></div>
-    <svg id="map" role="img" aria-label="Mapa de Boston dividido em 493 células, com as 25 de maior previsão contornadas em laranja"></svg>
-    <figcaption>
-      <p class="read" id="read" aria-live="polite"></p>
-      <div class="key"><span>menos</span><i></i><span>mais</span><b></b><span>5% mais altas</span></div>
-      Boston, semana de 26/08 a 01/09/2019. Previsão feita com registros públicos da Prefeitura de Boston.
-    </figcaption>
+  <figure class="map">
+    <svg id="map" role="img" aria-label="Mapa ilustrativo de Natal dividido em células, com manchas fictícias que mudam a cada semana"></svg>
+    <div class="key"><p><span>menos</span><i></i><span>mais</span></p><p><b></b><span>5% mais altas</span></p><small>Dados fictícios, só para ilustrar</small></div>
+    <figcaption><div class="pick" id="pick" role="group" aria-label="Tipo de crime"></div><button id="play" aria-label="Pausar a animação"></button></figcaption>
   </figure>
-</div></section>
+</section>
+</div>
 
+<main id="conteudo">
 <section class="band" id="origem"><div class="in">
   <div class="cols">
     <h2>Começou com uma pergunta sobre o planejamento de patrulhas</h2>
@@ -71,18 +67,19 @@
 
 <section class="band metro" id="smartmetropolis"><div class="in">
   <div class="cols">
-    <h2>O que é o SmartMetropolis</h2>
+    <a class="smlogo" href="https://smlab.imd.ufrn.br/"><img src="img/sm-logo.webp" width="960" height="254" alt="Smart Metropolis Lab"></a>
     <div>
-      <p class="lead" style="margin-top:0">É a iniciativa do Instituto Metrópole Digital para cidades inteligentes. Reúne professores, estudantes e profissionais de computação, engenharias e ciências sociais para criar tecnologia que resolva problemas reais das cidades.</p>
-      <p style="margin-top:1em">Coordenado pelos professores Frederico Lopes e Nélio Cacho, mantém um laboratório fundado em 2015 e trabalha com órgãos públicos. Na segurança, a parceria com a SESED/RN levou sistemas da universidade para a rotina das forças do estado.</p>
+      <h2>O que é o SmartMetropolis</h2>
+      <p class="lead">É a iniciativa do Instituto Metrópole Digital para cidades inteligentes. Reúne professores, estudantes e profissionais de computação, engenharias e ciências sociais para criar tecnologia que resolva problemas reais das cidades.</p>
+      <p>Coordenado pelos professores Frederico Lopes e Nélio Cacho, mantém um laboratório fundado em 2015 e trabalha com órgãos públicos. Na segurança, a parceria com a SESED/RN levou sistemas da universidade para a rotina das forças do estado.</p>
+      <a class="btn go" href="https://smlab.imd.ufrn.br/">Visitar o site do SmartMetropolis</a>
     </div>
   </div>
   <div class="sol">
-    <article><h3>ROTA</h3><p>Plataforma criada para acompanhar viaturas em patrulha e enviar ocorrências da central para a equipe na rua. Foi nela que a previsão de crimes começou.</p></article>
-    <article><h3>CAD-RN</h3><p>Organiza o atendimento do 190, da ligação ao envio da viatura. Quando foi lançado oficialmente, em dezembro de 2022, atendia cerca de 15 agências.</p></article>
-    <article><h3>Salve Elas</h3><p>Aplicativo de apoio a mulheres em risco de violência doméstica, lançado pelo Governo do RN em dezembro de 2023.</p></article>
+    <article><a href="https://smlab.imd.ufrn.br/rota/"><img loading="lazy" class="mark" src="img/sm-rota.webp" alt="Logo da plataforma ROTA"></a><h3>ROTA</h3><p>Plataforma criada para acompanhar viaturas em patrulha e enviar ocorrências da central para a equipe na rua. Foi nela que a previsão de crimes começou.</p></article>
+    <article><a href="https://smlab.imd.ufrn.br/blog/2022/12/15/smart-metropolis-comemora-lancamento-de-plataforma-para-seguranca-publica-no-rn/"><img loading="lazy" class="mark" src="img/sm-cad.webp" alt="Logo da Central de Atendimento e Despacho (CAD)"></a><h3>CAD-RN</h3><p>Organiza o atendimento do 190, da ligação ao envio da viatura. Quando foi lançado oficialmente, em dezembro de 2022, atendia cerca de 15 agências.</p></article>
+    <article><a href="https://smlab.imd.ufrn.br/blog/2023/12/07/salve-elas/"><img loading="lazy" src="img/sm-salve.webp" alt="Tela do aplicativo Salve Elas com o botão do pânico"></a><h3>Salve Elas</h3><p>Aplicativo de apoio a mulheres em risco de violência doméstica, lançado pelo Governo do RN em dezembro de 2023.</p></article>
   </div>
-  <p style="margin-top:36px"><a href="https://smlab.imd.ufrn.br/"><b>Conheça o laboratório SmartMetropolis</b></a></p>
 </div></section>
 
 <section class="band how" id="como"><div class="in">
@@ -109,12 +106,12 @@
 </div></section>
 
 <section class="band" id="hoje"><div class="in">
-  <h2>A retomada: pesquisa e ensino de IA no IMD</h2>
+  <h2>A retomada: pesquisa em IA no IMD, com o ensino como próximo passo</h2>
   <p class="lead">Desde 2025, Adelson de Araújo é professor do Bacharelado em Inteligência Artificial do IMD. Em 2026, o Predspot foi retomado com novas perguntas e novos padrões de avaliação.</p>
   <div class="now">
     <article><h3>Pesquisa</h3><p>Um novo experimento com dados públicos de Boston e Chicago investiga quando o aprendizado de máquina supera médias históricas simples, e quando não supera. O plano de análise foi definido antes da rodada. Um artigo científico está em preparação.</p></article>
     <article><h3>Software</h3><p>O código foi reescrito e ganhou testes automatizados e documentação. Em 22 de dezembro de 2026, o INPI concedeu o registro do programa, com titularidade da UFRN e apoio da Agência de Inovação (Agir).</p></article>
-    <article id="ensino"><h3>Ensino</h3><p>O projeto oferece um caso real para formar estudantes de IA: dados públicos, modelos que precisam ser explicados, avaliação rigorosa e consequências sociais que não podem ficar fora da conversa.</p></article>
+    <article id="ensino"><h3>Ensino</h3><p>É o próximo passo. O Predspot ainda não é usado em aula, e queremos levá-lo à formação em IA como caso real: dados públicos, modelos que precisam ser explicados, avaliação rigorosa e consequências sociais.</p></article>
   </div>
   <div class="learn">
     <h3>O que aprendemos desde 2019</h3>
@@ -162,7 +159,7 @@
   <div class="team">
     <div><h3>Adelson de Araújo</h3><p>Professor do IMD/UFRN no Bacharelado em Inteligência Artificial. Autor do Predspot, criado em seu mestrado na UFRN.</p></div>
     <div><h3>Nélio Cacho</h3><p>Professor da UFRN e um dos coordenadores do SmartMetropolis. Orientou a dissertação e é coautor do software.</p></div>
-    <div class="box"><h3>Pesquisa, ensino, imprensa ou parceria</h3><p><a class="mail" href="mailto:adelson.araujo@imd.ufrn.br?subject=Predspot">adelson.araujo@imd.ufrn.br</a></p><p><a href="https://adaj.github.io/predspot-site/docs/">Documentação do software</a> (em inglês, acesso com senha). Escreva para pedir acesso ou uma licença de uso.</p></div>
+    <div class="box"><img class="imd" src="img/imd-azul.svg" width="210" height="40" alt="Instituto Metrópole Digital"><h3>Pesquisa, ensino, imprensa ou parceria</h3><p><a class="mail" href="mailto:adelson.araujo@imd.ufrn.br?subject=Predspot">adelson.araujo@imd.ufrn.br</a></p><p><a href="https://adaj.github.io/predspot-site/docs/">Documentação do software</a> (em inglês, acesso com senha). Escreva para pedir acesso ou uma licença de uso.</p></div>
   </div>
 </div></section>
 </main>
@@ -171,5 +168,5 @@
   <p>© 2026 Universidade Federal do Rio Grande do Norte (UFRN). Autores: Adelson Dias de Araújo Júnior e Nélio Alessandro Azevedo Cacho. Programa de computador registrado no INPI (processo BR 51 2026 012810-2). Software proprietário da UFRN; as versões até a 1.0.0 foram publicadas sob a licença BSD de 3 cláusulas.</p>
   <p>Ocorrências e limites de Boston: dados abertos da Prefeitura de Boston. Mapa de Natal: © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL; ocorrências fictícias.</p>
 </div></div></footer>
-<script src="boston.js"></script><script src="page.js"></script>
+<script src="natal.js"></script><script src="boston.js"></script><script src="page.js"></script>
 </body></html>
