@@ -125,10 +125,4 @@ document.querySelectorAll('#steps svg').forEach(s => {
 
 document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => { $('.menu').open = false; }));
 
-const tabs = [...document.querySelectorAll('[role=tab]')];
-const open = t => { tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = !on; }); };
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => open(t));
-  t.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; open(n); n.focus(); } });
-});
 }
