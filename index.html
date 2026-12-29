@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Predspot: previsão de manchas criminais</title>
-<meta name="description" content="Projeto de pesquisa da UFRN que prevê onde ocorrências criminais tendem a se concentrar. Nasceu no SmartMetropolis e hoje é retomado na pesquisa em IA no Instituto Metrópole Digital.">
+<meta name="description" content="Projeto de pesquisa da UFRN que prevê onde ocorrências criminais tendem a se concentrar. Nasceu no SmartMetropolisLab e hoje é retomado na pesquisa em IA no Instituto Metrópole Digital.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Predspot: previsão de manchas criminais">
-<meta property="og:description" content="Projeto de pesquisa da UFRN, nascido no SmartMetropolis e retomado na pesquisa em IA no IMD.">
+<meta property="og:description" content="Projeto de pesquisa da UFRN, nascido no SmartMetropolisLab e retomado na pesquisa em IA no IMD.">
 <meta property="og:url" content="https://adaj.github.io/predspot-site/">
 <meta property="og:image" content="https://adaj.github.io/predspot-site/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -27,20 +27,20 @@
 <div class="first" id="topo">
 <header class="top in">
   <a class="brand" href="#topo"><img src="img/predspot.svg" width="40" height="40" alt="">Predspot</a>
-  <nav aria-label="Seções"><a href="#origem">Origem</a><a href="#smartmetropolis">SmartMetropolis</a><a href="#como">Como funciona</a><a href="#painel">Painel</a><a href="#hoje">Retomada</a><a href="#midia">Na mídia</a><a href="#publicacoes">Publicações</a></nav>
+  <nav aria-label="Seções"><a href="#origem">Origem</a><a href="#smartmetropolis">SmartMetropolisLab</a><a href="#como">Como funciona</a><a href="#painel">Painel</a><a href="#hoje">Retomada</a><a href="#midia">Na mídia</a><a href="#publicacoes">Publicações</a></nav>
   <a class="btn go" href="https://adaj.github.io/predspot-dashboard/">Abrir o painel</a>
-  <details class="menu"><summary>Menu</summary><nav aria-label="Seções"><a href="#origem">Origem</a><a href="#smartmetropolis">SmartMetropolis</a><a href="#como">Como funciona</a><a href="#painel">Painel</a><a href="#hoje">Retomada</a><a href="#midia">Na mídia</a><a href="#publicacoes">Publicações</a></nav></details>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Seções"><a href="#origem">Origem</a><a href="#smartmetropolis">SmartMetropolisLab</a><a href="#como">Como funciona</a><a href="#painel">Painel</a><a href="#hoje">Retomada</a><a href="#midia">Na mídia</a><a href="#publicacoes">Publicações</a></nav></details>
 </header>
 
 <section class="hero in">
   <div>
     <h1>Prever onde o crime tende a se concentrar</h1>
-    <p class="lead">O Predspot transforma registros de ocorrências em mapas de previsão para cada área da cidade. É um projeto de pesquisa da UFRN, nascido no SmartMetropolis.</p>
+    <p class="lead">O Predspot transforma registros de ocorrências em mapas de previsão para cada área da cidade. É um projeto de pesquisa da UFRN, nascido no SmartMetropolisLab.</p>
     <div class="acts"><a class="btn go" href="https://adaj.github.io/predspot-dashboard/">Explorar o painel</a><a class="btn line" href="#origem">Conhecer a história</a></div>
   </div>
   <figure class="map">
-    <svg id="map" role="img" aria-label="Mapa ilustrativo de Natal dividido em células, com manchas fictícias que mudam a cada semana"></svg>
-    <div class="key"><p><span>menos</span><i></i><span>mais</span></p><p><b></b><span>5% mais altas</span></p><small>Dados fictícios, só para ilustrar</small></div>
+    <div class="city"><canvas id="map" role="img" aria-label="Mapa ilustrativo de Natal, com manchas fictícias que fluem de um lugar para outro a cada 5 segundos"></canvas>
+    <div class="key"><p><span>menos</span><i></i><span>mais</span></p><p><b></b><span>5% mais altas</span></p><small>Dados fictícios, só para ilustrar</small></div></div>
     <figcaption><div class="pick" id="pick" role="group" aria-label="Tipo de crime"></div><button id="play" aria-label="Pausar a animação"></button></figcaption>
   </figure>
 </section>
@@ -52,13 +52,15 @@
     <h2>Começou com uma pergunta sobre o planejamento de patrulhas</h2>
     <div>
       <p>Segundo a dissertação que deu origem ao Predspot, a polícia de Natal planejava as patrulhas com base nas ocorrências do mês anterior. A pergunta do projeto foi se seria possível fazer melhor: em vez de repetir o último mapa, estimar o próximo.</p>
-      <p>O trabalho começou dentro da ROTA, a plataforma de segurança pública do SmartMetropolis, e virou a dissertação de mestrado de Adelson de Araújo, orientada por Nélio Cacho na UFRN. A pesquisa usou dados de Natal e de Boston e ouviu 54 policiais da SESED/RN, a Secretaria da Segurança Pública e da Defesa Social, sobre quais tipos de lugar, na opinião deles, se relacionam com cada tipo de crime.</p>
+      <p>O trabalho começou dentro da ROTA, a plataforma de segurança pública do SmartMetropolisLab, e virou a dissertação de mestrado de Adelson de Araújo, orientada por Nélio Cacho na UFRN. A pesquisa usou dados de Natal e de Boston e ouviu 54 policiais da SESED/RN, a Secretaria da Segurança Pública e da Defesa Social, sobre quais tipos de lugar, na opinião deles, se relacionam com cada tipo de crime.</p>
+      <p>O projeto também foi impulsionado pelo Google, que o premiou em 2018 e em 2019 no <a href="#lara">Latin America Research Awards (LARA)</a>.</p>
     </div>
   </div>
   <ol class="tl">
-    <li><time>2015</time><h3>A parceria</h3><p>A UFRN firma acordos com a SESED/RN e com a Prefeitura do Natal, base do trabalho do SmartMetropolis.</p></li>
+    <li><time>2015</time><h3>A parceria</h3><p>A UFRN firma acordos com a SESED/RN e com a Prefeitura do Natal, base do trabalho do SmartMetropolisLab.</p></li>
     <li><time>2016</time><h3>ROTA</h3><p>A equipe apresenta a plataforma que liga a central de operações às viaturas em campo.</p></li>
     <li><time>2017</time><h3>ROTA-Analytics</h3><p>A equipe apresenta uma aplicação de previsão de crimes, criada para apoiar o planejamento de patrulhas em Natal.</p></li>
+    <li><time>2018</time><h3>Google LARA</h3><p>O projeto é premiado pelo programa de apoio à pesquisa do Google na América Latina, e de novo em 2019.</p></li>
     <li><time>2019</time><h3>Predspot</h3><p>A dissertação organiza o método e o publica como software, avaliado com dados de Natal e de Boston.</p></li>
     <li><time>2020</time><h3>Revisão da área</h3><p>Um artigo na <i>Crime Science</i> revisa 32 estudos sobre previsão espacial de crimes.</p></li>
     <li><time>2026</time><h3>Retomada</h3><p>Software reescrito, registro no INPI, novo experimento e um painel aberto ao público.</p></li>
@@ -69,10 +71,10 @@
   <div class="cols">
     <a class="smlogo" href="https://smlab.imd.ufrn.br/"><img src="img/sm-logo.webp" width="960" height="254" alt="Smart Metropolis Lab"></a>
     <div>
-      <h2>O que é o SmartMetropolis</h2>
-      <p class="lead">É a iniciativa do Instituto Metrópole Digital para cidades inteligentes. Reúne professores, estudantes e profissionais de computação, engenharias e ciências sociais para criar tecnologia que resolva problemas reais das cidades.</p>
-      <p>Coordenado pelos professores Frederico Lopes e Nélio Cacho, mantém um laboratório fundado em 2015 e trabalha com órgãos públicos. Na segurança, a parceria com a SESED/RN levou sistemas da universidade para a rotina das forças do estado.</p>
-      <a class="btn go" href="https://smlab.imd.ufrn.br/">Visitar o site do SmartMetropolis</a>
+      <h2>O que é o SmartMetropolisLab</h2>
+      <p class="lead">É o laboratório de cidades inteligentes do Instituto Metrópole Digital, fundado em 2015 e antes conhecido como SmartMetropolis. Reúne professores, estudantes e profissionais de computação, engenharias e ciências sociais para criar tecnologia que resolva problemas reais das cidades.</p>
+      <p>Coordenado pelos professores Frederico Lopes e Nélio Cacho, trabalha com órgãos públicos. Na segurança, a parceria com a SESED/RN levou sistemas da universidade para a rotina das forças do estado.</p>
+      <a class="btn go" href="https://smlab.imd.ufrn.br/">Visitar o site do SmartMetropolisLab</a>
     </div>
   </div>
   <div class="sol">
@@ -154,11 +156,20 @@
   </div>
 </div></section>
 
-<section class="band" id="equipe"><div class="in">
+<section class="band" id="lara"><div class="in">
+  <h2>Premiado pelo Google em 2018 e 2019</h2>
+  <p class="lead">O Predspot foi estimulado pelo <a href="https://research.google/programs-and-events/past-programs/latin-america-research-awards/">Latin America Research Awards (LARA)</a>, o programa do Google de apoio à pesquisa na América Latina. O incentivo também ajudou a equipe a se aproximar de órgãos regionais e nacionais de segurança pública.</p>
+  <div class="certs">
+    <figure><a href="img/lara-2018.webp"><img loading="lazy" src="img/lara-2018.webp" width="1500" height="1014" alt="Certificado LARA 2018 para Nélio Alessandro Azevedo Cacho e Adelson Dias de Araújo Júnior, da UFRN"></a><figcaption><b>2018</b> <i lang="en">Automation of Patrol Planning by Learning from Crimes and News</i></figcaption></figure>
+    <figure><a href="img/lara-2019.webp"><img loading="lazy" src="img/lara-2019.webp" width="1500" height="1014" alt="Certificado LARA 2019 para Nélio Cacho e Adelson Araujo Jr, da UFRN"></a><figcaption><b>2019</b> <i lang="en">Towards Interpretation and Interaction of Predictive Policing Systems based on Machine Learning</i></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band metro" id="equipe"><div class="in">
   <h2>Quem faz e como falar com a gente</h2>
   <div class="team">
     <div><h3>Adelson de Araújo</h3><p>Professor do IMD/UFRN no Bacharelado em Inteligência Artificial. Autor do Predspot, criado em seu mestrado na UFRN.</p></div>
-    <div><h3>Nélio Cacho</h3><p>Professor da UFRN e um dos coordenadores do SmartMetropolis. Orientou a dissertação e é coautor do software.</p></div>
+    <div><h3>Nélio Cacho</h3><p>Professor da UFRN e um dos coordenadores do SmartMetropolisLab. Orientou a dissertação e é coautor do software.</p></div>
     <div class="box"><img class="imd" src="img/imd-azul.svg" width="210" height="40" alt="Instituto Metrópole Digital"><h3>Pesquisa, ensino, imprensa ou parceria</h3><p><a class="mail" href="mailto:adelson.araujo@imd.ufrn.br?subject=Predspot">adelson.araujo@imd.ufrn.br</a></p><p><a href="https://adaj.github.io/predspot-site/docs/">Documentação do software</a> (em inglês, acesso com senha). Escreva para pedir acesso ou uma licença de uso.</p></div>
   </div>
 </div></section>
